@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Lesetext: Feier (A2)</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f8;
+margin:40px;
+line-height:1.6;
+}
+
+.container{
+max-width:800px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:#333;
+}
+
+.text{
+background:#f0f4ff;
+padding:20px;
+border-radius:8px;
+margin-bottom:30px;
+}
+
+.question{
+margin-bottom:15px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+#result{
+margin-top:20px;
+font-weight:bold;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Lesetext: Eine Feier</h1>
+
+<div class="text">
+<p>
+Am Samstag hat Anna Geburtstag. Sie wird 25 Jahre alt. 
+Sie macht eine kleine Feier in ihrer Wohnung. 
+Viele Freunde kommen am Abend zu Besuch.
+</p>
+
+<p>
+Anna dekoriert die Wohnung mit Ballons und Lichtern. 
+Sie kocht Essen und kauft Getränke. 
+Ihre Freunde bringen auch Kuchen und Snacks mit.
+</p>
+
+<p>
+Um 19 Uhr beginnt die Feier. Alle essen, trinken und sprechen zusammen. 
+Später hören sie Musik und tanzen. 
+Alle haben viel Spaß.
+</p>
+
+<p>
+Um Mitternacht gehen die ersten Gäste nach Hause. 
+Anna ist müde, aber sehr glücklich über ihre schöne Feier.
+</p>
+</div>
+
+<h2>Richtig oder Falsch?</h2>
+
+<div class="question">
+1. Anna hat am Samstag Geburtstag.<br>
+<input type="radio" name="q1" value="r"> Richtig
+<input type="radio" name="q1" value="f"> Falsch
+</div>
+
+<div class="question">
+2. Anna feiert im Restaurant.<br>
+<input type="radio" name="q2" value="r"> Richtig
+<input type="radio" name="q2" value="f"> Falsch
+</div>
+
+<div class="question">
+3. Die Freunde bringen auch Essen mit.<br>
+<input type="radio" name="q3" value="r"> Richtig
+<input type="radio" name="q3" value="f"> Falsch
+</div>
+
+<div class="question">
+4. Die Feier beginnt um 17 Uhr.<br>
+<input type="radio" name="q4" value="r"> Richtig
+<input type="radio" name="q4" value="f"> Falsch
+</div>
+
+<div class="question">
+5. Die Gäste hören Musik und tanzen.<br>
+<input type="radio" name="q5" value="r"> Richtig
+<input type="radio" name="q5" value="f"> Falsch
+</div>
+
+<div class="question">
+6. Anna ist am Ende traurig.<br>
+<input type="radio" name="q6" value="r"> Richtig
+<input type="radio" name="q6" value="f"> Falsch
+</div>
+
+<br>
+<button onclick="checkQuiz()">Antworten prüfen</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkQuiz(){
+
+let answers = {
+q1:"r",
+q2:"f",
+q3:"r",
+q4:"f",
+q5:"r",
+q6:"f"
+};
+
+let score = 0;
+
+for(let q in answers){
+let selected = document.querySelector('input[name="'+q+'"]:checked');
+if(selected && selected.value === answers[q]){
+score++;
+}
+}
+
+document.getElementById("result").innerHTML =
+"Du hast " + score + " von 6 Fragen richtig.";
+}
+</script>
+
+</body>
+</html>
